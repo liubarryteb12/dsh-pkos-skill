@@ -6,9 +6,9 @@
 > 人类读者只需要记住一句话：**它帮你的 AI 把乱七八糟的资料，变成整整齐齐的知识，还能写出文章、画出漫画、做出幻灯片。**
 
 [![Release](https://img.shields.io/github/v/release/liubarryteb12/dsh-pkos-skill)](https://github.com/liubarryteb12/dsh-pkos-skill/releases)
-[![Upstream](https://img.shields.io/badge/upstream-hermes--pkos--skill%20v5.5.2-blue)](https://github.com/liubarryteb12/hermes-pkos-skill)
+[![Upstream](https://img.shields.io/badge/upstream-hermes--pkos--skill%20v5.10.2-blue)](https://github.com/liubarryteb12/hermes-pkos-skill)
 [![Target](https://img.shields.io/badge/target-DeepSeek%20Harness%20(DSH)-orange)]()
-[![Units](https://img.shields.io/badge/capability_units-33-green)]()
+[![Units](https://img.shields.io/badge/capability_units-39-green)]()
 [![Tests](https://img.shields.io/badge/pkos__kb_tests-159_passed-brightgreen)]()
 [![Probes](https://img.shields.io/badge/behavior_probes-6%20%C3%97%20all--green-brightgreen)]()
 [![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)]()
@@ -16,7 +16,7 @@
 ---
 
 > **这是 [hermes-pkos-skill](https://github.com/liubarryteb12/hermes-pkos-skill) 的 DeepSeek Harness (DSH) 适配发行版。**
-> 完整套件本体在此仓库独立分发：目录结构、契约、脚本与上游保持同版本（v5.5.2），入口 SKILL.md 与路径解析已按 DSH 的技能加载方式适配（`.agents/skills/dsh-pkos-skill/`）。上游更新后本仓库跟随发版；功能需求请到上游仓库提 issue。
+> 完整套件本体在此仓库独立分发：目录结构、契约、脚本与上游保持同版本（v5.10.2），入口 SKILL.md 与路径解析已按 DSH 的技能加载方式适配（`.agents/skills/dsh-pkos-skill/`）。上游更新后本仓库跟随发版；功能需求请到上游仓库提 issue。
 
 ---
 
@@ -32,7 +32,7 @@
 
 这个仓库就是**那个小机器人**。
 
-它由 33 个小工人组成（我们叫它们"单元"）。每个工人只干一件事，干得又快又好。有的负责收快递，有的负责贴标签，有的负责当质检员。它们手拉手排成一条流水线，你的资料从一头进去，礼物从另一头出来。
+它由 39 个小工人组成（我们叫它们"单元"）。每个工人只干一件事，干得又快又好。有的负责收快递，有的负责贴标签，有的负责当质检员。它们手拉手排成一条流水线，你的资料从一头进去，礼物从另一头出来。
 
 ---
 

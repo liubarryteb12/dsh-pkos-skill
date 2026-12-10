@@ -4,7 +4,7 @@ name: dsh-pkos-skill
 
 description: "Use when the user wants PKOS knowledge-pipeline work from inside DSH (DeepSeek Harness) — intake triage, ingest, lint, audit, index, timeline, exit products (comic / article / PPT / HTML / GZH publish), scorecard, topic & trend, image prompts. Chinese triggers: 整理知识库 / 消化收件箱 / 体检 / 跑 lint / 建索引 / 时间线 / 漫画 / 公众号文章 / PPT / 打分 / 选题 / 热点 / 题词. Self-contained port of the PKOS suite — dispatch table and guardrails below; per-unit contracts live in each pkos-<unit>/SKILL.md."
 
-version: "5.5.5"
+version: "5.10.2"
 
 author: Hermes Agent
 
@@ -20,11 +20,11 @@ platforms: [windows]
 
 
 
-Personal Knowledge OS（PKOS）套件的 DeepSeek Harness（DSH）适配发行版。套件根 = 本技能根（`<skill>/_PKOS/` 是知识库，20 个 `pkos-*` 子目录各是一个能力单元，`contracts/` 是权威契约）。本 SKILL.md 只做**入口与调度**；每个单元的详细契约看它自己的 `pkos-<unit>/SKILL.md`（24 个已由 `tests/contract_refs.py` 验证互相一致），单元速查表见 `references/unit-map.md`。
+Personal Knowledge OS（PKOS）套件的 DeepSeek Harness（DSH）适配发行版。套件根 = 本技能根（`<skill>/_PKOS/` 是知识库，38 个 `pkos-*` 子目录各是一个能力单元（registry 登记 39 个能力单元），`contracts/` 是权威契约）。本 SKILL.md 只做**入口与调度**；每个单元的详细契约看它自己的 `pkos-<unit>/SKILL.md`（38 个已由 `tests/contract_refs.py` 验证互相一致），单元速查表见 `references/unit-map.md`。
 
 
 
-本目录是 hermes-pkos-skill 的 **DSH 适配发行版**（v5.5.2）：内容 = 主套件核心代码，ROOT/触发词已按 DSH 加载方式适配；上游与发布仓库见 README。隐私约定：本发行版已做消毒（网关 IP→`<LLM_GATEWAY_HOST>`、本机路径→占位符），改动后发布前必须重跑消毒与扫描。
+本目录是 hermes-pkos-skill 的 **DSH 适配发行版**（v5.10.2）：内容 = 主套件核心代码，ROOT/触发词已按 DSH 加载方式适配；上游与发布仓库见 README。隐私约定：本发行版已做消毒（网关 IP→`<LLM_GATEWAY_HOST>`、本机路径→占位符），改动后发布前必须重跑消毒与扫描。
 
 
 
@@ -60,7 +60,7 @@ Personal Knowledge OS（PKOS）套件的 DeepSeek Harness（DSH）适配发行�
 
 - **html-anything 模型选择（2026-08-29 实测）**：网关 `<LLM_GATEWAY_HOST>:1519` 上 `glm-5.3-flash` 是推理模型，长输出会被 thinking 吃光 token 返回空 content——**禁用**；`deepseek-v4-flash` 快（小任务 ~30s）但对大生成（完整 HTML 页 ~10k token）会挂起数分钟甚至 524 超时。因此 **CLI 的 LLM 全自动路线只适合短文**；工作汇报/长页面走 **agent 主路线**：由 agent 按 html-anything 的设计系统直接手写单文件 HTML（首例：桌面《PKOS-工作汇报-20260829.html》）。环境变量：`OPENAI_API_KEY` ← `.env` 的 `HERMES_CUSTOM_1_API_KEY`，`OPENAI_BASE_URL=http://<LLM_GATEWAY_HOST>:1519/v1`（git-bash 内联 `$(grep …)` 取 .env 值会静默失败，用 python 读）。
 
-- 涉及 `D:\obsidian知识库\obsidian知识库` vault 的 PKOS 规范操作（校验、lint、索引、入库）。
+- 涉及 `<VAULT_ROOT>` vault 的 PKOS 规范操作（校验、lint、索引、入库）。
 
 - **调研/研究类请求（入库前置）**：用户要"调研 X""研究透 X"时，先走外部技能链（见下「调研上游层」），报告落 `_PKOS/INBOX/` 后再接回本套件的 intake 链。
 
@@ -162,7 +162,7 @@ Personal Knowledge OS（PKOS）套件的 DeepSeek Harness（DSH）适配发行�
 
 - Python ≥ 3.11 + PyYAML（`python -c "import yaml"` 验证）。
 
-- vault：`D:\obsidian知识库\obsidian知识库`（ingest/lint/timeline/index 依赖；缺失仅这些单元降级）。
+- vault：`<VAULT_ROOT>`（ingest/lint/timeline/index 依赖；缺失仅这些单元降级）。
 
 - 可选：环境变量 `PKOS_IMG_API_KEY`（图像出口需要：gptimage2use/comic/ppt `--images` 插图通道；ppt v2.0 默认原生渲染不需要）。endpoint 在 `11-pkos-ppt-skill/shared/image-api/config.json`。Hermes 下无需 HUNYUAN_*（那是旧 DSH LLM 通道的凭据）。
 
@@ -354,7 +354,7 @@ python tests/run_tests.py && python tests/contract_refs.py && python tests/route
 
 
 
-- **vault 只读纪律（D-6）**：除 `04-pkos-knowledge-service-commit` 的 `commit.py` 外，任何单元/脚本不得写 `D:\obsidian知识库`。lint 默认 report-only，`--apply` 前必须向用户确认。
+- **vault 只读纪律（D-6）**：除 `04-pkos-knowledge-service-commit` 的 `commit.py` 外，任何单元/脚本不得写 `<VAULT_ROOT>`。lint 默认 report-only，`--apply` 前必须向用户确认。
 
 - **功能重叠防范（structure-audit:1）**：新单元准入与自进化审查按 `contracts/structure-audit.md` 五步流程跑重叠扫描；「同输入同输出同时机」重叠对为 0 才准入，否则上位收编（comic v1.1.0 先例）。
 

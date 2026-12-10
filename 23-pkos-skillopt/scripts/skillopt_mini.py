@@ -7,7 +7,7 @@ gate → best_skill.md）压缩为单文件、零重依赖（stdlib + openai SDK
 LLM 上训练/改进 PKOS 单元技能文档。
 
 与上游的差异（适配决策，均有意为之）：
-  - 后端固定为 OpenAI-compatible HTTP（PKOS 网关 47.108.25.114:1519，
+  - 后端固定为 OpenAI-compatible HTTP（PKOS 网关 <LLM_GATEWAY_HOST>:1519，
     对应 provider-policy.md 的 hy3/deepseekv4flash 等抽象 provider），
     不引入 azure/qwen/vllm 等多后端。
   - benchmark 不用上游六件套；rollout 任务 = 用户给的微型任务集
@@ -35,7 +35,7 @@ LLM 上训练/改进 PKOS 单元技能文档。
 
 密钥：环境变量 PKOS_LLM_API_KEY（或 .env 的 HERMES_CUSTOM_*_API_KEY 之一）；
       planner/executor 默认走 HERMES_CUSTOM_4_API_KEY（--planner-key-env /
-      --executor-key-env 可改），base_url 默认 http://47.108.25.114:1519/v1。
+      --executor-key-env 可改），base_url 默认 http://<LLM_GATEWAY_HOST>:1519/v1。
 """
 from __future__ import annotations
 
@@ -49,7 +49,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-DEFAULT_BASE_URL = "http://47.108.25.114:1519/v1"
+DEFAULT_BASE_URL = "http://<LLM_GATEWAY_HOST>:1519/v1"
 # 0.2.1（09-05 用户裁定）：target 也用 agnes-2.5-flash——三角色默认共用 4 号 key 通道；
 # 评分是任务子串判分（确定性规则），非 LLM 自评，planner/target 同模型不引入「又改又评」偏差。
 DEFAULT_MODEL = "agnes-2.5-flash"  # 09-14 网关实测：HERMES_CUSTOM_4_API_KEY 下唯一可用

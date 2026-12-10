@@ -29,6 +29,7 @@ replaces: []
 > - 不关心图片来源（可由用户直接提供 prompt，或由其他 skill 传入）
 > - 不关心用途（做 PPT 封面也好、做头像也好、做配图也好）
 > - 不改写源条目（A4 公理：Skill 无状态，不改长期事实）
+> - **prompt 质量不达标（模糊/缺参数/跑不出想要的效果）→ 上游 `35-pkos-promptmaster`（pkos.prompt.engineer）诊断修复或重写后重投本单元（2026-09-18 挂接）**；本单元依旧原样透传，改 prompt 不是本单元的活
 >
 > 参见 [shared/image-api/CONFIG-SPEC.md](./shared/image-api/CONFIG-SPEC.md)。
 
@@ -232,6 +233,7 @@ python scripts/generate.py --prompt "..." --count 2
 
 | 相邻 | 分工 |
 |---|---|
+| 32-pkos-suitegen | 上游:套图生产分支产出逐张题词清单;本单元吃现成 prompt 出图(用户手动触发),不改写套图语义 |
 | 31-pkos-imageprompt | 题词资产层：31 产题词包 {code, positive, negative, anchor, params}，本单元消费 positive/size/quality 出图（prompt 原样透传不改写语义）；出图需求中的「提示词怎么写」转 31 |
 | 12-pkos-comic | 漫画批量出图走 comic 自己的渲染器（render_panels.py），本单元服务单图需求；边界以 contracts/image-route-policy.md 为准 |
 

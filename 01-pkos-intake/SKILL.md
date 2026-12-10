@@ -34,7 +34,7 @@ inputs:
     examples:
       - { by_path_pattern: "_PKOS/INBOX/**" }                    # 收件箱
       - { by_path_pattern: "_PKOS/INBOX/**", by_extension: ["pdf", "docx"] }
-      - { by_path_pattern: "D:\\obsidian知识库\\**", by_size_max_mb: 100 }
+      - { by_path_pattern: "<VAULT_ROOT>\\**", by_size_max_mb: 100 }
   - name: options
     type: object
     required: false
@@ -135,7 +135,7 @@ replaces: ["01-pkos-intake"]
 
 # 扫描守门（v0 四铁律，锁死继承）
 
-0. **收件通道**：`D:\obsidian知识库\obsidian知识库` 为正式文档输入口——intake 扫描范围 = `_PKOS/INBOX/` + **`obsidian知识库/`（剪藏输入点，2026-09-05 收编，与 INBOX 同级，见 contracts/vault-architecture.md §1 规则 3'）** + 该通道；
+0. **收件通道**：`<VAULT_ROOT>` 为正式文档输入口——intake 扫描范围 = `_PKOS/INBOX/` + **`obsidian知识库/`（剪藏输入点，2026-09-05 收编，与 INBOX 同级，见 contracts/vault-architecture.md §1 规则 3'）** + 该通道；
 1. 敏感目录（账户密码/passwords/credentials）**永不进入清单**；
 2. 单件 >100MB 标 `ask` 先问再动；
 3. 加密 PDF `/Encrypt` 直接 `reject`——不破解；
@@ -150,7 +150,7 @@ replaces: ["01-pkos-intake"]
 | docx/doc | ingest [card-file-docx](../03-pkos-ingest/references/card-file-docx.md) |
 | text-gbk | 可识别但 v0 无规则卡——`route_to=null`、`gate=pass`，转人工决定（不静默丢弃）→ v2 解释为 not_found |
 | scanned-pdf / encrypted-pdf / unknown | 不调度，拒收原因写回分拣单并告知用户 → v2 解释为 not_found（正常拒收） |
-| **missing-type（半成��）** | **特殊处理**：扫描 `_PKOS/INBOX/_processed/` 中缺 `type`/`status`/`domain` 字段的条目，按 [03-pkos-ingest §⑥ 半成品补救规范（v2 新增，09-11 沉淀）](../03-pkos-ingest/SKILL.md#⑥-半成品补救规范v2-新增09-11-沉淀) 补全 FM 后入库 |
+| **missing-type（半成��）** | **特殊处理**：扫描收件箱（`_PKOS/INBOX/` + `obsidian知识库/`）中缺 `type`/`status`/`domain` 字段的条目（**绝不扫描原件备份区** `_PKOS/_archive/ingested-originals/`），按 [03-pkos-ingest §⑥ 半成品补救规范（v2 新增，09-11 沉淀）](../03-pkos-ingest/SKILL.md#⑥-半成品补救规范v2-新增09-11-沉淀) 补全 FM 后入库 |
 
 # 工具（v0 契约，锁死继承）
 
@@ -159,7 +159,7 @@ python scripts/intake_tools.py probe <file>            # 单件识别
 python scripts/intake_tools.py triage <inbox-dir> [--limit-mb 100] [--out FILE]
 python scripts/intake_tools.py dedup-key <file>        # 打印 file:<sha256前12位>
 python scripts/intake_tools.py find-dup <file> --vault <库根目录>
-python scripts/fix_stuck_items.py [--dry] [--min-items 10]  # 补全半成品 FM 并入库
+python scripts/fix_stuck_items.py [--apply] [--min-items N]  # 补全半成品 FM 并归位（默认 dry-run；--apply 才写盘）
 ```
 
 去重比对复用 `../contracts/validate_entry.py` 的全库 source 扫描（与 ingest 的 dedup/find-dup 同一契约层通道）。
